@@ -9,16 +9,23 @@ import { Observable } from 'rxjs';
 export class Filmes {
 
   private http = inject(HttpClient);
-  url = 'http://www.omdbapi.com/?';
+  url = 'http://www.omdbapi.com/';
+  api_key = '5367c73a';
 
   obterFilme(titulo: string): Observable<Filme>{
-    const params = new HttpParams()
-    .set('title', titulo)
-    return this.http.get<Filme>(`${this.url}/t=`, {params})
+    return this.http.get<Filme>(`${this.url}?t=${titulo}&apikey=${this.api_key}`)
   }
 
   obterListaFilme(titulo: string): Observable<Filme[]>{
-    return this.http.get<Filme[]>('http://')
+    return this.http.get<Filme[]>(`${this.url}?s=${titulo}&apikey=${this.api_key}`).pipe(
+      map(response =>{
+        if(response.Response === "True"){
+          return response.Search;
+        } else {
+          return []
+        }
+      })
+    )
   }
   
 

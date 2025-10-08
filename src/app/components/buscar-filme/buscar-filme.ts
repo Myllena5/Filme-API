@@ -14,6 +14,8 @@ export class BuscarFilme {
 
   filme!: Filme;
   form!: FormGroup;
+  erro: boolean = false;
+  isLoading: boolean = false;
 
   constructor(private service: Filmes,
     private fb: FormBuilder){
@@ -23,18 +25,34 @@ export class BuscarFilme {
   }
 
   buscarFilme(){
+    this.erro = false;
     const titulo = this.form.get('titulo')?.value;
+    this.isLoading = true;
 
     if(titulo){
       this.service.obterFilme(titulo).subscribe({
         next: (res: any) => {
-          this.filme = res.dados
+          this.filme = res
+          this.isLoading = false;
+
+          if(res.Response === 'False'){
+            this.erro = true;
+          }
         },
         error: () => {
           console.log('erro.')
+          this.erro = true;
+          this.isLoading = false;
         }
       })
     }
+  }
+
+  limparBusca(){
+    this.form.reset();
+    this.erro = false;
+    this.isLoading = false;
+    this.filme.Title = '';
   }
 
 }

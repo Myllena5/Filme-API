@@ -1,0 +1,28 @@
+<div>
+    <form [formGroup]="form">
+        <input formControlName="titulo" placeholder="Digite o nome do filme">
+        <button type="button" (click)="buscarFilme()" [disabled]="form.invalid"> Procurar </button>
+        <button type="button" (click)="limparBusca()"> Limpar </button>
+    </form>
+
+</div>
+
+<!-- @if(filmes){
+    @for(filme in filmes){
+        <div>
+        <p> {{filme.Title}} </p>
+    </div>
+    }
+} -->
+
+@if(isLoading){
+    <div>
+        <p> Buscando... </p>
+    </div>
+}
+
+@if(erro){
+    <div>
+        <p> Filme não encontrado. </p>
+    </div>
+}
