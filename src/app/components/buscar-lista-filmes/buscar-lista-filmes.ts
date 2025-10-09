@@ -37,12 +37,10 @@ export class BuscarListaFilmes {
           }
 
           this.filmes = res.Search || [];
-          console.log(this.filmes);
           this.isLoading = false;
 
         },
         error: () => {
-          console.log('erro.')
           this.erro = true;
           this.isLoading = false;
         }
