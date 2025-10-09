@@ -1,19 +1,19 @@
 import { Routes } from '@angular/router';
 import { BuscarFilme } from './components/buscar-filme/buscar-filme';
-import { BuscarFilmes } from './components/buscar-filmes/buscar-filmes';
+import { BuscarListaFilmes } from './components/buscar-lista-filmes/buscar-lista-filmes';
 
 export const routes: Routes = [
     {
-        path: 'inicio',
+        path: 'buscarFilme',
         component: BuscarFilme,
     },
     {
-        path: 'buscarLista',
-        component: BuscarFilmes
+        path: 'buscarListaFilmes',
+        component: BuscarListaFilmes
     },
     {
         path: '',
-        redirectTo: '/inicio',
+        redirectTo: '/buscarFilme',
         pathMatch: 'full'
     }
 

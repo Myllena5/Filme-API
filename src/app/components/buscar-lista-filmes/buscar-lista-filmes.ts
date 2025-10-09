@@ -4,12 +4,13 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Filmes } from '../../shared/services/filmes';
 
 @Component({
-  selector: 'app-buscar-filmes',
+  selector: 'app-buscar-lista-filmes',
   imports: [ReactiveFormsModule],
-  templateUrl: './buscar-filmes.html',
-  styleUrl: './buscar-filmes.css'
+  templateUrl: './buscar-lista-filmes.html',
+  styleUrl: './buscar-lista-filmes.css'
 })
-export class BuscarFilmes {
+export class BuscarListaFilmes {
+
   filmes: Filme[] = [];
   form!: FormGroup;
   erro: boolean = false;
@@ -22,21 +23,23 @@ export class BuscarFilmes {
     })
   }
 
-  buscarFilme(){
+  buscarListaFilmes(){
     this.erro = false;
     const titulo = this.form.get('titulo')?.value;
     this.isLoading = true;
 
     if(titulo){
-      this.service.obterListaFilme(titulo).subscribe({
+      this.service.obterListaFilmes(titulo).subscribe({
         next: (res: any) => {
-          this.filmes = res;
-          this.isLoading = false;
-          console.log(this.filmes)
 
           if(res.Response === 'False'){
             this.erro = true;
           }
+
+          this.filmes = res.Search || [];
+          console.log(this.filmes);
+          this.isLoading = false;
+
         },
         error: () => {
           console.log('erro.')
@@ -51,7 +54,7 @@ export class BuscarFilmes {
     this.form.reset();
     this.erro = false;
     this.isLoading = false;
-    this.filme.Title = '';
+    this.filmes = []
   }
 
 }

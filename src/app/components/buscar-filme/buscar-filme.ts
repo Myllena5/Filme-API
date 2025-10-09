@@ -53,6 +53,7 @@ export class BuscarFilme {
     this.erro = false;
     this.isLoading = false;
     this.filme.Title = '';
+    this.filme.Poster = '';
   }
 
 }
