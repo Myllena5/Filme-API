@@ -40,7 +40,6 @@ export class BuscarFilme {
           }
         },
         error: () => {
-          console.log('erro.')
           this.erro = true;
           this.isLoading = false;
         }
