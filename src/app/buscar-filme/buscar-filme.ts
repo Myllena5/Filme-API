@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, MinLengthValidator, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Filmes } from '../../shared/services/filmes';
-import { Filme } from '../../shared/interfaces/filme';
+import { Filmes } from '../filmes';
+import { Filme } from '../filme';
 
 @Component({
   selector: 'app-buscar-filme',

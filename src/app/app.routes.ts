@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { BuscarFilme } from './components/buscar-filme/buscar-filme';
-import { BuscarListaFilmes } from './components/buscar-lista-filmes/buscar-lista-filmes';
+import { BuscarFilme } from './buscar-filme/buscar-filme';
+import { BuscarListaFilmes } from './buscar-lista-filmes/buscar-lista-filmes';
 
 export const routes: Routes = [
     {

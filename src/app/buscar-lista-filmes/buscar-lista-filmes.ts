@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { Filme } from '../../shared/interfaces/filme';
+import { Filme } from '../filme';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Filmes } from '../../shared/services/filmes';
+import { Filmes } from '../shared/services/filmes';
 
 @Component({
   selector: 'app-buscar-lista-filmes',
